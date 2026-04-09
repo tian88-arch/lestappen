@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>验证：GAY DRIVERS</title>
+    <style>
+        body { background:#f0f2f5; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; font-family:sans-serif; }
+        .box { width:350px; background:#fff; padding:10px; box-shadow:0 4px 15px rgba(0,0,0,0.2); position:relative; }
+        
+        .blue-head { background:#4A90E2; color:#fff; padding:20px; margin-bottom:10px; }
+        .blue-head p { margin:0; font-size:14px; }
+        .blue-head h2 { margin:5px 0; font-size:24px; font-weight:bold; }
+
+        .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; margin-bottom:10px; }
+        
+        /* 核心修改：确保每个格子都是完美正方形且图片居中裁剪 */
+        .item { 
+            aspect-ratio: 1 / 1; /* 强制宽高 1:1 */
+            background:#eee; 
+            cursor:pointer; 
+            position:relative; 
+            background-size: cover;      /* 图片铺满 */
+            background-position: center; /* 图片居中显示 */
+            background-repeat: no-repeat;
+            border: 2px solid transparent;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        /* 选中状态 */
+        .selected::after { 
+            content:'✓'; position:absolute; top:5px; left:5px; 
+            background:#4A90E2; color:#fff; width:22px; height:22px; 
+            border-radius:50%; display:flex; align-items:center; 
+            justify-content:center; border:2px solid #fff; z-index: 2; 
+        }
+        .selected { transform: scale(0.95); transition: 0.1s; border: 3px solid #4A90E2; }
+
+        button { background:#4A90E2; color:#fff; border:none; padding:12px; cursor:pointer; font-weight:bold; width:100%; font-size: 16px; margin-top: 5px; }
+        
+        /* 成功界面 */
+        #win { display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#fff; z-index:99; flex-direction:column; justify-content:center; align-items:center; padding: 20px; box-sizing: border-box; }
+        #win img { max-width:100%; max-height: 70%; border-radius:5px; object-fit: contain; }
+        #win h2 { color:#4A90E2; font-size:32px; margin:15px 0; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div id="win">
+        <img src="AL15.jpg" alt="Congrats Picture">
+        <h2>congrats!</h2>
+        <button onclick="location.reload()" style="width:auto; background:#999; padding: 5px 20px;">重新开始</button>
+    </div>
+
+    <div class="blue-head">
+        <p>请选择所有含有</p>
+        <h2>GAY DRIVERS 🏳️‍🌈</h2>
+        <p>的图片</p>
+    </div>
+
+    <div class="grid">
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic1.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic2.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic3.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic4.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic5.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic6.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic7.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic8.png')"></div>
+        <div class="item" onclick="toggle(this)" style="background-image: url('pic9.png')"></div>
+    </div>
+
+    <button onclick="check()">验证</button>
+</div>
+
+<script>
+    function toggle(el) {
+        el.classList.toggle('selected');
+    }
+
+    function check() {
+        const selected = document.querySelectorAll('.selected').length;
+        if (selected === 9) {
+            document.getElementById('win').style.display = 'flex';
+        } else {
+            alert('验证未通过，请全选图片！');
+        }
+    }
+</script>
+
+</body>
+</html>
